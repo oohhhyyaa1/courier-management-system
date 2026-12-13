@@ -50,6 +50,16 @@
                 new Chart(document.getElementById('packages-status-chart'), statusConfig),
                 new Chart(document.getElementById('packages-branch-chart'), branchConfig)
             ];
+
+            $wire.on('analytics-updated', (event) => {
+                charts[0].data.labels = event.dailyLabels;
+                charts[0].data.datasets[0].data = event.dailyCounts;
+                charts[1].data.labels = event.statusLabels;
+                charts[1].data.datasets[0].data = event.statusCounts;
+                charts[2].data.labels = event.branchLabels;
+                charts[2].data.datasets[0].data = event.branchCounts;
+                charts.forEach((chart) => chart.update());
+            });
         </script>
     @endscript
 </div>
