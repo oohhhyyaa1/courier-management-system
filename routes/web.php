@@ -2,7 +2,6 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CourierController;
-use App\Http\Controllers\CourierTrackingController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\Admin\BranchController as AdminBranchController;
 use App\Http\Controllers\Admin\ManagerController as AdminManagerController;
