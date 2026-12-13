@@ -27,7 +27,7 @@ class PackageController extends Controller
     public function create(): View
     {
         $this->authorize('create', Package::class);
-        $branches = Branch::whereKeyNot(auth()->user()->branch_id)->orderBy('name')->get();
+        $branches = Branch::where('id', '!=', auth()->user()->branch_id)->orderBy('name')->get();
         return view('manager.packages.form', ['package' => new Package(), 'branches' => $branches]);
     }
 
