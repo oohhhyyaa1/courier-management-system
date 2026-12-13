@@ -68,6 +68,13 @@ class PackageController extends Controller
         return view('manager.packages.form', compact('package', 'branches'));
     }
 
+    public function destroy(Package $package): RedirectResponse
+    {
+        $this->authorize('delete', $package);
+        $package->delete();
+        return redirect()->route('manager.packages.index')->with('success', 'Package deleted.');
+    }
+
     public function update(UpdatePackageRequest $request, Package $package): RedirectResponse
     {
         $data = $request->validated();
