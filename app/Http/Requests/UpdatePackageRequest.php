@@ -17,7 +17,10 @@ class UpdatePackageRequest extends FormRequest
         return [
             'sender_name' => ['required', 'string', 'max:255'],
             'receiver_name' => ['required', 'string', 'max:255'],
-            'destination_branch_id' => ['required', 'integer', 'exists:branches,id'],
+            'destination_branch_id' => [
+                'required', 'integer', 'exists:branches,id',
+                Rule::notIn([$this->user()->branch_id]),
+            ],
             'status' => ['required', Rule::in(['pending', 'in_transit', 'out_for_delivery', 'delivered', 'returned'])],
             'weight' => ['required', 'numeric', 'gt:0', 'max:999999.99'],
             'notes' => ['nullable', 'string', 'max:5000'],
