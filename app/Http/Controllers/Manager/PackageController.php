@@ -66,7 +66,7 @@ class PackageController extends Controller
     public function edit(Package $package): View
     {
         $this->authorize('update', $package);
-        $branches = Branch::whereKeyNot(auth()->user()->branch_id)->orderBy('name')->get();
+        $branches = Branch::where('id', '!=', auth()->user()->branch_id)->orderBy('name')->get();
         return view('manager.packages.form', compact('package', 'branches'));
     }
 
