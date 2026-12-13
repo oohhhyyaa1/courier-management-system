@@ -27,6 +27,7 @@ Route::post('/logout', [LoginController::class, 'logout'])
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('branches', AdminBranchController::class)->except(['show']);
     Route::resource('managers', AdminManagerController::class)->except(['show']);
+    Route::view('/analytics', 'admin.analytics')->name('analytics');
 });
 
 // Legacy courier screens remain admin-only until the new package workflow replaces them.
