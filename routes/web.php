@@ -37,5 +37,5 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
-    Route::resource('packages', \\App\\Http\\Controllers\\Manager\\PackageController::class);
+    Route::resource('packages', \App\Http\Controllers\Manager\PackageController::class);
 });
