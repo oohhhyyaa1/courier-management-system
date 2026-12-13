@@ -6,6 +6,7 @@ use App\Http\Controllers\CourierTrackingController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\Admin\BranchController as AdminBranchController;
 use App\Http\Controllers\Admin\ManagerController as AdminManagerController;
+use App\Http\Controllers\Manager\PackageController as ManagerPackageController;
 
 Route::get('/', function () {
     return view('login-selector');
