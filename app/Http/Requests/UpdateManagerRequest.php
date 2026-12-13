@@ -7,7 +7,10 @@ use Illuminate\Validation\Rule;
 
 class UpdateManagerRequest extends FormRequest
 {
-    public function authorize(): bool { return $this->user()?->isAdmin() ?? false; }
+    public function authorize(): bool
+    {
+        return $this->user()?->can('update', $this->route('manager')) ?? false;
+    }
 
     public function rules(): array
     {
