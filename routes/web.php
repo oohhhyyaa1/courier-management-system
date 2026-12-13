@@ -42,5 +42,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
-    Route::resource('packages', \App\Http\Controllers\Manager\PackageController::class);
+    Route::get('packages/{package}/label', [ManagerPackageController::class, 'label'])->name('packages.label');
+    Route::get('packages/{package}/qr', [ManagerPackageController::class, 'downloadQr'])->name('packages.qr');
+    Route::resource('packages', ManagerPackageController::class);
 });
