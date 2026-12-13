@@ -10,11 +10,10 @@ class PackageStatusLog extends Model
 {
     use HasFactory;
 
+    // package_id is set by the package relationship and changed_by by trusted server-side code.
     protected $fillable = [
-        'package_id',
         'status',
         'note',
-        'changed_by',
     ];
 
     public function package(): BelongsTo
