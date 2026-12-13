@@ -129,15 +129,15 @@ Add screenshots to `docs/screenshots/` and replace these placeholders when captu
 
 ### Public tracking page
 
-![Public tracking page](docs/screenshots/tracking-page.png)
+![Public tracking page](docs/screenshots/tracking-page.svg)
 
 ### Package QR label
 
-![Package QR label](docs/screenshots/qr-label.png)
+![Package QR label](docs/screenshots/qr-label.svg)
 
 ### Admin analytics dashboard
 
-![Admin analytics dashboard](docs/screenshots/analytics-dashboard.png)
+![Admin analytics dashboard](docs/screenshots/analytics-dashboard.svg)
 
 ## Security notes
 
