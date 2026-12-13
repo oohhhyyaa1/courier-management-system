@@ -24,7 +24,7 @@ class TrackPackage extends Component
 
         $timeline = $package->statusLogs()
             ->select(['id', 'package_id', 'status', 'created_at'])
-            ->oldest()
+            ->reorder()->oldest()
             ->get();
 
         return view('livewire.track-package', compact('package', 'timeline'));
