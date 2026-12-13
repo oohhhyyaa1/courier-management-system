@@ -30,3 +30,13 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('couriers', CourierController::class);
 });
+
+/*
+|--------------------------------------------------------------------------
+| Branch manager package operations
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
+    Route::resource('packages', \\App\\Http\\Controllers\\Manager\\PackageController::class)
+        ->except(['destroy']);
+});
