@@ -58,7 +58,8 @@ class PackageController extends Controller
     {
         $this->authorize('view', $package);
         $package->load(['originBranch', 'destinationBranch', 'statusLogs.changedBy']);
-        return view('manager.packages.show', compact('package'));
+        $qrCode = QrCode::format('svg')->size(240)->margin(1)->generate(route('track.package', $package->tracking_code));
+        return view('manager.packages.show', compact('package', 'qrCode'));
     }
 
     public function edit(Package $package): View
@@ -66,6 +67,24 @@ class PackageController extends Controller
         $this->authorize('update', $package);
         $branches = Branch::whereKeyNot(auth()->user()->branch_id)->orderBy('name')->get();
         return view('manager.packages.form', compact('package', 'branches'));
+    }
+
+    public function label(Package $package): View
+    {
+        $this->authorize('view', $package);
+        $qrCode = QrCode::format('svg')->size(320)->margin(1)->generate(route('track.package', $package->tracking_code));
+        return view('manager.packages.label', compact('package', 'qrCode'));
+    }
+
+    public function downloadQr(Package $package)
+    {
+        $this->authorize('view', $package);
+        $svg = QrCode::format('svg')->size(500)->margin(1)->generate(route('track.package', $package->tracking_code));
+        return response($svg, 200, [
+            'Content-Type' => 'image/svg+xml',
+            'Content-Disposition' => 'attachment; filename="'.$package->tracking_code.'-qr.svg"',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
     }
 
     public function destroy(Package $package): RedirectResponse
