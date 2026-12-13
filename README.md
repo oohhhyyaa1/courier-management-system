@@ -97,7 +97,7 @@ Change these credentials immediately in any deployed or shared environment. Demo
 | URL | Purpose |
 |---|---|
 | `/login` | Staff login |
-| `/track` | Legacy tracking lookup form |
+| `/track` | Public tracking code lookup form |
 | `/track/{tracking_code}` | Public live tracking page |
 | `/admin/branches` | Admin branch management |
 | `/admin/managers` | Admin manager account management |
