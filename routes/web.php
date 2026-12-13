@@ -29,6 +29,17 @@ Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])->middleware('throttle:5,1')->name('custom.login');
 Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->name('logout');
 
+
+/*
+|--------------------------------------------------------------------------
+| Administrator management
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::resource('branches', AdminBranchController::class)->except(['show']);
+    Route::resource('managers', AdminManagerController::class)->except(['show']);
+});
+
 /*
 |--------------------------------------------------------------------------
 | Legacy courier screens, restricted until replaced by package workflows
