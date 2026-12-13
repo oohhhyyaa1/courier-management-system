@@ -8,6 +8,17 @@
             <p><strong>Status:</strong> {{ str_replace('_', ' ', ucfirst($package->status)) }}</p><p><strong>Weight:</strong> {{ $package->weight }} kg</p>
             <p class="md:col-span-2"><strong>Notes:</strong> {{ $package->notes ?: 'None' }}</p>
         </div>
+        <div class="bg-white p-6 shadow rounded flex flex-col sm:flex-row items-center gap-6">
+            <div class="shrink-0">{!! $qrCode !!}</div>
+            <div class="space-y-2 text-center sm:text-left">
+                <h3 class="font-semibold">Package QR code</h3>
+                <p class="text-sm text-gray-600">Scan this code to open the public tracking page.</p>
+                <div class="flex flex-wrap gap-3 justify-center sm:justify-start">
+                    <a class="text-blue-600" href="{{ route('manager.packages.qr', $package) }}">Download QR (SVG)</a>
+                    <a class="text-blue-600" href="{{ route('manager.packages.label', $package) }}" target="_blank" rel="noopener">Open printable label</a>
+                </div>
+            </div>
+        </div>
         <div class="flex gap-4">
             <a class="text-blue-600" href="{{ route('manager.packages.edit', $package) }}">Edit package</a>
             <form method="POST" action="{{ route('manager.packages.destroy', $package) }}" onsubmit="return confirm('Delete this package and its status history?')">
