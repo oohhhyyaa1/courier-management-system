@@ -21,5 +21,5 @@ class PackagePolicy
         return $user->isAdmin() || ($user->isManager() && $user->branch_id !== null);
     }
     public function update(User $user, Package $package): bool { return $this->view($user, $package); }
-    public function delete(User $user, Package $package): bool { return $user->isAdmin(); }
+    public function delete(User $user, Package $package): bool { return $this->view($user, $package); }
 }
