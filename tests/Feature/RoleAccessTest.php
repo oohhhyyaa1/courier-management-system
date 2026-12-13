@@ -89,3 +89,29 @@ it('keeps public tracking accessible without authentication', function () {
 
     $this->get(route('track.package', $package->tracking_code))->assertOk();
 });
+
+it('ignores a submitted role when redirecting after login', function () {
+    $branch = makeBranch('Login branch');
+    $manager = makeRoleUser('manager', $branch->id);
+
+    $this->post(route('custom.login'), [
+        'email' => $manager->email,
+        'password' => 'StrongPassword123!',
+        'role' => 'admin',
+    ])->assertRedirect(route('manager.packages.index'));
+});
+
+it('does not mass assign privilege fields on users', function () {
+    $branch = makeBranch('Protected branch');
+
+    $user = User::create([
+        'name' => 'Untrusted User',
+        'email' => 'untrusted@example.test',
+        'password' => Hash::make('StrongPassword123!'),
+        'role' => 'admin',
+        'branch_id' => $branch->id,
+    ]);
+
+    expect($user->fresh()->role)->toBe('customer')
+        ->and($user->fresh()->branch_id)->toBeNull();
+});
