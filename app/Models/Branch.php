@@ -17,6 +17,11 @@ class Branch extends Model
         'phone',
     ];
 
+    public function managers(): HasMany
+    {
+        return $this->hasMany(User::class);
+    }
+
     public function originatingPackages(): HasMany
     {
         return $this->hasMany(Package::class, 'origin_branch_id');
