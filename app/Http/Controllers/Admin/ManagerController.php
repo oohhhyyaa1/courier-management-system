@@ -15,14 +15,14 @@ class ManagerController extends Controller
 {
     public function index(): View
     {
-        $this->authorizeAdmin();
+        $this->authorize('viewAny', User::class);
         $managers = User::with('branch')->where('role', 'manager')->orderBy('name')->paginate(15);
         return view('admin.managers.index', compact('managers'));
     }
 
     public function create(): View
     {
-        $this->authorizeAdmin();
+        $this->authorize('create', User::class);
         $branches = Branch::orderBy('name')->get();
         return view('admin.managers.form', ['manager' => new User(), 'branches' => $branches]);
     }
@@ -43,14 +43,13 @@ class ManagerController extends Controller
 
     public function edit(User $manager): View
     {
-        $this->authorizeManager($manager);
+        $this->authorize('update', $manager);
         $branches = Branch::orderBy('name')->get();
         return view('admin.managers.form', compact('manager', 'branches'));
     }
 
     public function update(UpdateManagerRequest $request, User $manager): RedirectResponse
     {
-        $this->authorizeManager($manager);
         $data = $request->validated();
         $manager->name = $data['name'];
         $manager->email = $data['email'];
@@ -65,20 +64,8 @@ class ManagerController extends Controller
 
     public function destroy(User $manager): RedirectResponse
     {
-        $this->authorizeManager($manager);
-        abort_if($manager->is(auth()->user()), 403, 'You cannot delete your own account here.');
+        $this->authorize('delete', $manager);
         $manager->delete();
         return redirect()->route('admin.managers.index')->with('success', 'Manager account deleted.');
-    }
-
-    private function authorizeAdmin(): void
-    {
-        abort_unless(auth()->user()?->isAdmin(), 403);
-    }
-
-    private function authorizeManager(User $manager): void
-    {
-        $this->authorizeAdmin();
-        abort_unless($manager->isManager(), 404);
     }
 }
