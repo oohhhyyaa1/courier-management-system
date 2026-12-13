@@ -38,8 +38,3 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('couriers', CourierController::class);
 });
 
-Route::middleware(['auth', 'role:manager'])->group(function () {
-    Route::get('/agent', [AgentController::class, 'index'])->name('agent.index');
-    Route::post('/agent/update-status/{courier}', [AgentController::class, 'updateStatus'])
-        ->name('agent.updateStatus');
-});
