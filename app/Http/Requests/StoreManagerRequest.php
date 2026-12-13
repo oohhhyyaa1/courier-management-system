@@ -2,11 +2,12 @@
 
 namespace App\Http\Requests;
 
+use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreManagerRequest extends FormRequest
 {
-    public function authorize(): bool { return $this->user()?->can('create', \\App\\Models\\User::class) ?? false; }
+    public function authorize(): bool { return $this->user()?->can('create', User::class) ?? false; }
 
     public function rules(): array
     {
