@@ -14,7 +14,9 @@ Route::get('/', function () {
 
 Route::get('/track', function (\Illuminate\Http\Request $request) {
     if ($request->filled('code')) {
-        return redirect()->route('track.package', ['code' => $request->query('code')]);
+        $code = $request->query('code');
+        abort_unless(is_string($code) && preg_match('/\\A[A-Za-z0-9]{6,32}\\z/', $code) === 1, 404);
+        return redirect()->route('track.package', ['code' => $code]);
     }
     return view('tracking.lookup');
 })->name('track.form');
