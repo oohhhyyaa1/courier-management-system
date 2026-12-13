@@ -12,12 +12,15 @@ Route::get('/', function () {
     return view('login-selector');
 })->name('login.selector');
 
-Route::get('/track', [CourierTrackingController::class, 'showForm'])->name('track.form');
+Route::get('/track', function (\Illuminate\Http\Request $request) {
+    if ($request->filled('code')) {
+        return redirect()->route('track.package', ['code' => $request->query('code')]);
+    }
+    return view('tracking.lookup');
+})->name('track.form');
 Route::get('/track/{code}', function (string $code) {
     return view('tracking.show', compact('code'));
 })->where('code', '[A-Za-z0-9]{6,32}')->middleware('throttle:30,1')->name('track.package');
-Route::post('/track', [CourierTrackingController::class, 'lookup'])
-    ->middleware('throttle:10,1')->name('track.lookup');
 
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])
