@@ -25,6 +25,7 @@ class AnalyticsDashboard extends Component
     public function refreshMetrics(): void
     {
         $this->loadMetrics();
+        $this->dispatch('analytics-updated', dailyLabels: $this->dailyLabels, dailyCounts: $this->dailyCounts, statusLabels: $this->statusLabels, statusCounts: $this->statusCounts, branchLabels: $this->branchLabels, branchCounts: $this->branchCounts);
     }
 
     private function loadMetrics(): void
