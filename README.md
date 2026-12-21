@@ -1,66 +1,162 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Courier Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A branch-aware courier management application built with **Laravel 10**, **Jetstream**, and **Livewire 3**. Administrators manage branches and manager accounts, branch managers manage packages and their delivery statuses, and customers can track a shipment from a public tracking page without creating an account.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Branch management and branch-assigned manager accounts.
+- Package creation, editing, deletion, and unique tracking codes.
+- Package status history with the user and timestamp for each update.
+- Public tracking pages that refresh automatically every five seconds.
+- QR codes that open the public tracking URL, with SVG download and printable shipping labels.
+- Admin analytics backed by database counts: daily package creation, status breakdown, and packages by origin branch.
+- Role middleware, authorization policies, validated Form Requests, and Pest feature tests.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Roles
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Role | Permissions |
+|---|---|
+| **Admin** | Create, edit, and delete branches and manager accounts; view analytics and all administrative data. |
+| **Manager** | Create and manage packages originating from their assigned branch; update package status and view status history. |
+| **Customer** | No account required. Look up a shipment using its tracking code at the public tracking URL. |
 
-## Learning Laravel
+Manager branch assignment and role values are server-controlled. Managers cannot submit an origin branch or modify another branch's packages.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Requirements
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- PHP 8.1+
+- Composer 2
+- Node.js and npm
+- A database supported by Laravel 10 (MySQL, MariaDB, or SQLite)
+- Laravel 10
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Installation
 
-## Laravel Sponsors
+1. Clone the repository and enter the project directory:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+   ```bash
+   git clone https://github.com/oohhhyyaa1/courier-management-system.git
+   cd courier-management-system
+   ```
 
-### Premium Partners
+2. Install PHP dependencies. This feature branch adds Simple QrCode and Pest, so update the lock file once after checking out the branch:
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+   ```bash
+   composer update simplesoftwareio/simple-qrcode pestphp/pest pestphp/pest-plugin-laravel --with-all-dependencies
+   ```
 
-## Contributing
+   After the lock file has been updated and committed, normal installations can use `composer install`.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+3. Install frontend dependencies:
 
-## Code of Conduct
+   ```bash
+   npm install
+   npm run build
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+4. Configure the environment:
 
-## Security Vulnerabilities
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+   Set the database connection values in `.env`. For SQLite, create the database file first and set `DB_CONNECTION=sqlite` and `DB_DATABASE=/absolute/path/to/database/database.sqlite`.
+
+5. Run migrations and seed demonstration data:
+
+   ```bash
+   php artisan migrate --seed
+   ```
+
+6. Start the application:
+
+   ```bash
+   php artisan serve
+   ```
+
+   Open [http://127.0.0.1:8000](http://127.0.0.1:8000).
+
+## Demo accounts
+
+The demo seeder creates one administrator and three branch managers. All demo accounts use the same temporary password:
+
+**Password:** `ChangeMe123!`
+
+| Role | Email |
+|---|---|
+| Admin | `admin@courier.test` |
+| Karachi Central manager | `khi-cen@courier.test` |
+| Lahore Main manager | `lhe-main@courier.test` |
+| Islamabad Hub manager | `isb-hub@courier.test` |
+
+Change these credentials immediately in any deployed or shared environment. Demo seed data is intended for local development only.
+
+## Main URLs
+
+| URL | Purpose |
+|---|---|
+| `/login` | Staff login |
+| `/track` | Public tracking code lookup form |
+| `/track/{tracking_code}` | Public live tracking page |
+| `/admin/branches` | Admin branch management |
+| `/admin/managers` | Admin manager account management |
+| `/admin/analytics` | Admin analytics dashboard |
+| `/manager/packages` | Manager package management |
+
+## QR labels
+
+Open a package from the manager package list. The package detail page displays its QR code and provides:
+
+- **Download QR (SVG)** for printing or including in documents.
+- **Open printable label** for a print-friendly label containing the tracking code, QR code, receiver, route, and weight.
+
+The QR code encodes the absolute URL generated by Laravel's `APP_URL`. Set `APP_URL` to the public application URL before generating labels for production use.
+
+## Tests
+
+Run the feature suite with:
+
+```bash
+php artisan test
+```
+
+The Pest feature tests cover unauthenticated access, admin-only routes, manager-only routes, cross-branch package isolation, and public tracking access.
+
+## Screenshots
+
+Add screenshots to `docs/screenshots/` and replace these placeholders when capturing the running application.
+
+### Public tracking page
+
+![Public tracking page](docs/screenshots/tracking-page.svg)
+
+### Package QR label
+
+![Package QR label](docs/screenshots/qr-label.svg)
+
+### Admin analytics dashboard
+
+![Admin analytics dashboard](docs/screenshots/analytics-dashboard.svg)
+
+## Security notes
+
+- Authorization is enforced with role middleware and Laravel policies. Form Requests validate incoming data.
+- User roles and branch assignments are deliberately excluded from the User model's mass-assignable attributes.
+- Package tracking codes are generated server-side and protected by a unique database index.
+- Package status changes are recorded in `package_status_logs`.
+- Public tracking endpoints are rate-limited. Public pages intentionally omit sender/receiver names and internal status notes.
+- Do not expose demo credentials in production. Configure HTTPS, secure cookies, backups, and production secrets before deployment.
+
+## Technology
+
+- Laravel 10
+- Laravel Jetstream
+- Livewire 3
+- Chart.js
+- Simple QrCode
+- Pest
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is open source under the MIT license unless otherwise stated.

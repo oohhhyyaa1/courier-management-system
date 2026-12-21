@@ -12,9 +12,9 @@
            class="block text-center bg-blue-600 text-white hover:bg-blue-500 px-4 py-2 rounded-md">
             I am Admin (Login)
         </a>
-        <a href="{{ route('login') }}?role=agent"
+        <a href="{{ route('login') }}?role=manager"
            class="block text-center bg-black text-white hover:bg-gray-800 px-4 py-2 rounded-md">
-            I am Agent (Login)
+            I am Manager (Login)
         </a>
     </div>
 </div>
